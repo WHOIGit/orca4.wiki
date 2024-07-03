@@ -59,6 +59,14 @@ docker exec -it orca4 bash
 
 This opens another bash shell inside the container, allowing you to run commands as if you were in a regular terminal.
 
+### Other helpful Docker commands
+
+* `docker image ls` List images
+* `docker container ls` List containers
+* `docker pull [image]:[tag]` Pull an image from Docker Hub
+* `docker container stop [container name or ID]` Stop a running container
+* `docker/build.sh` This is a script provided by orca4 for rebuilding the image. Helpful if there are changes you want to persist to the image.
+
 ## 3. ROS2 Basic CLI Commands
 
 ROS2 (Robot Operating System 2) is a set of software libraries and tools for building robot applications. Here are some essential commands:
