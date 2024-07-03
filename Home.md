@@ -110,7 +110,7 @@ ros2 run orca_bringup mission_runner.py
 This executes a predefined mission for the Orca4 AUV.
 
 
-## 5. Colcon build system
+## 4. Colcon build system
 
 Colcon is the build system used in ROS2. Orca4 is built on the Humble distribution of ROS2, specifically. To build any changes you make to orca4, simply run
 
@@ -120,7 +120,9 @@ colcon build
 
 This builds the project and propagates changes to the `install` directory of the `colcon_ws` workspace. Now when you launch the project, your changes should be reflected in the simulation.
 
-The `docker_run.sh` scripts mount the project directory so that any changes you make to the project are already available in the container, and vice versa. So you can develop on the host machine using your preferred IDE, and just run `colcon build` when you're ready to test your changes.
+Remember: The `docker_run.sh` scripts mount the project directory so that any changes you make to the project are already available in the container, and vice versa. So you can develop on the host machine using your preferred IDE, and just run `colcon build` when you're ready to test your changes.
+
+For more information about the Colcon build system, see the [ROS2 Colcon tutorial](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html).
 
 ### Testing
 
