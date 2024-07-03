@@ -1,4 +1,4 @@
-# Hackathon Cheat Sheet
+# Helpful Commands Cheat Sheet
 
 ## 1. Cloning the Repository
 
@@ -51,13 +51,13 @@ It's important to understand that Docker containers are ephemeral by default. Th
 
 ### Executing Commands in a Running Container
 
-To run commands inside an already running container:
+If you have orca4 running in one terminal and want to start a second session in the same container, simply open another terminal on the host and run:
 
 ```bash
-docker exec -it orca4 /bin/bash
+docker exec -it orca4 bash
 ```
 
-This opens a bash shell inside the container, allowing you to run commands as if you were in a regular terminal.
+This opens another bash shell inside the container, allowing you to run commands as if you were in a regular terminal.
 
 ## 3. ROS2 Basic CLI Commands
 
