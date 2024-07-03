@@ -105,7 +105,44 @@ ros2 run orca_bringup mission_runner.py
 
 This executes a predefined mission for the Orca4 AUV.
 
-## 4. Git Versioning Basics
+
+## 5. Colcon build system
+
+Colcon is the build system used in ROS2. Orca4 is built on the Humble distribution of ROS2, specifically. To build any changes you make to orca4, simply run
+
+```bash
+colcon build
+```
+
+This builds the project and propagates changes to the `install` directory of the `colcon_ws` workspace. Now when you launch the project, your changes should be reflected in the simulation.
+
+The `docker_run.sh` scripts mount the project directory so that any changes you make to the project are already available in the container, and vice versa. So you can develop on the host machine using your preferred IDE, and just run `colcon build` when you're ready to test your changes.
+
+### Testing
+
+ROS and Colcon also provide tools for running tests on your packages. Here's how to use them:
+
+### Running Tests for a Specific Package
+
+To run tests for a specific package (e.g. orca_extend), use:
+
+```bash
+colcon test --packages-select orca_extend
+```
+
+This command runs all the tests defined in the `orca_extend` package. To view the results of the tests, use:
+
+```bash
+colcon test-result --verbose
+```
+
+This command shows detailed output from the tests, including any failures or errors.
+
+### Continuous Integration
+
+The Orca4 project uses GitHub Actions for continuous integration. Every pull request triggers a build and test process, ensuring that changes don't break existing functionality.
+
+## 5. Git Versioning Basics
 
 Git is a distributed version control system. Here are some basic operations:
 
@@ -149,38 +186,10 @@ git push origin branch-name
 
 This pushes your local commits to the remote repository.
 
-## 5. ROS2 Testing
-
-ROS2 provides tools for running tests on your packages. Here's how to use them:
-
-### Running Tests for a Specific Package
-
-To run tests for a specific package, use:
-
-```bash
-colcon test --packages-select orca_extend
-```
-
-This command runs all the tests defined in the `orca_extend` package.
-
-### Viewing Test Results
-
-To view the results of the tests, use:
-
-```bash
-colcon test-result --verbose
-```
-
-This command shows detailed output from the tests, including any failures or errors.
-
-### Continuous Integration
-
-The Orca4 project uses GitHub Actions for continuous integration. Every pull request triggers a build and test process, ensuring that changes don't break existing functionality.
 
 ## 6. Additional Tips
 
-- Use `rviz2` for visualization: `rviz2`
-  RViz is a 3D visualization tool for ROS2, useful for viewing sensor data and robot state.
+- Use `rqt` to open a GUI for inspecting ROS at runtime through various plugins. `rqt_graph` will directly open the node graphing plugin, useful for tracing the flow of messages.
 
 - Monitor ROS2 logs: `ros2 run rqt_console rqt_console`
   This opens a graphical console for viewing ROS2 log messages.
