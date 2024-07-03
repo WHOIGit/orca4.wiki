@@ -1,106 +1,196 @@
-# Orca4 Hackathon: Getting Started
-
----
+# Hackathon Cheat Sheet
 
 ## 1. Cloning the Repository
 
-Clone the Orca4 repository:
+To get started with the Orca4 project, clone the repository from GitHub:
 
 ```bash
 git clone https://github.com/WHOIGit/orca4.git
 cd orca4
 ```
 
-```mermaid
-graph LR
-    A[GitHub] -->|git clone| B[Local Machine]
-    B -->|cd orca4| C[Orca4 Directory]
-```
+This command creates a local copy of the Orca4 project on your machine and changes your current directory to the project root.
 
----
+## 2. Docker Basics and Usage
 
-## 2. Docker Basics
+Docker is a platform for developing, shipping, and running applications in containers. It provides a consistent environment across different machines, making it easier to develop and deploy software.
 
-- **Image**: Executable package with all dependencies
-- **Container**: Runtime instance of an image
+- **Image**: A lightweight, standalone, executable package that includes everything needed to run a piece of software, including the code, runtime, libraries, and system tools.
+- **Container**: A runtime instance of an image. It's a lightweight, isolated environment that runs the application.
 
-Run Orca4 container:
+### Running Docker in Orca4
+
+Orca4 provides convenient scripts to run the Docker container:
+
 ```bash
 ./docker_run.sh
-# For NVIDIA GPUs:
+```
+
+For systems with NVIDIA GPUs:
+
+```bash
 ./docker_run_nvidia.sh
 ```
 
-```mermaid
-graph TD
-    A[Docker Image] -->|instantiate| B[Docker Container]
-    B -->|run| C[Orca4 Environment]
-    D[Host System] -->|mount| B
-    E[X11] -->|forward| B
+These scripts do several important things:
+1. They build the Docker image if it doesn't exist.
+2. They set up X11 forwarding to allow GUI applications from inside the container.
+3. They mount the current directory into the container, allowing you to edit files on your host machine and have those changes reflected inside the container.
+4. They set up NVIDIA GPU passthrough (in the case of `docker_run_nvidia.sh`).
+
+### Container Ephemerality
+
+It's important to understand that Docker containers are ephemeral by default. This means:
+- Any changes made inside the container that are not in mounted volumes will be lost when the container stops.
+- Each time you run the script, you get a fresh container based on the image.
+- Data persistence is achieved through volume mounts (like the project directory mount in the run scripts).
+
+### Executing Commands in a Running Container
+
+To run commands inside an already running container:
+
+```bash
+docker exec -it orca4 /bin/bash
 ```
 
----
+This opens a bash shell inside the container, allowing you to run commands as if you were in a regular terminal.
 
-## 3. ROS2 Basic Commands
+## 3. ROS2 Basic CLI Commands
 
-- List nodes: `ros2 node list`
-- List topics: `ros2 topic list`
-- Echo topic: `ros2 topic echo /topic_name`
-- Node info: `ros2 node info /node_name`
+ROS2 (Robot Operating System 2) is a set of software libraries and tools for building robot applications. Here are some essential commands:
 
-Launch Orca4:
+### Inspecting Nodes and Topics
+
+- List all nodes: `ros2 node list`
+  This shows all the running ROS2 nodes in the system.
+
+- List all topics: `ros2 topic list`
+  This displays all the topics currently being published or subscribed to.
+
+- Echo messages on a topic: `ros2 topic echo /topic_name`
+  This allows you to see the messages being published on a specific topic in real-time.
+
+- View info about a node: `ros2 node info /node_name`
+  This provides detailed information about a specific node, including its publications, subscriptions, and services.
+
+### Launch vs. Run
+
+- Launch: Starts multiple nodes and configures parameters
+  ```bash
+  ros2 launch package_name launch_file.py
+  ```
+  Launch files are used to start complex systems with multiple nodes and specific configurations.
+
+- Run: Starts a single node
+  ```bash
+  ros2 run package_name node_name
+  ```
+  This is used to run individual nodes for testing or simple setups.
+
+### Launching Orca4
+
+To launch the Orca4 simulation:
+
 ```bash
 ros2 launch orca_bringup sim_launch.py
 ```
 
-```mermaid
-graph LR
-    A[Node 1] -->|Topic A| B[Node 2]
-    B -->|Topic B| C[Node 3]
-    C -->|Topic C| A
+This command starts the entire Orca4 simulation environment, including Gazebo, RViz, and all necessary ROS2 nodes.
+
+To run a mission:
+
+```bash
+ros2 run orca_bringup mission_runner.py
 ```
 
----
+This executes a predefined mission for the Orca4 AUV.
 
 ## 4. Git Versioning Basics
 
-- Pull changes: `git pull origin main`
-- Commit changes:
-  ```bash
-  git add .
-  git commit -m "Your message"
-  ```
-- Create branch: `git checkout -b new-branch`
-- Push changes: `git push origin branch-name`
+Git is a distributed version control system. Here are some basic operations:
 
-```mermaid
-gitGraph
-    commit
-    branch feature
-    checkout feature
-    commit
-    commit
-    checkout main
-    merge feature
-    commit
-    push
+### Pulling Changes
+
+```bash
+git pull origin main
 ```
 
----
+This fetches changes from the remote 'main' branch and merges them into your current branch.
 
-## 5. Additional Tips
+### Committing Changes
 
-- Visualize: `rviz2`
-- Monitor logs: `ros2 run rqt_console rqt_console`
-- List parameters: `ros2 param list`
-- Set parameter: `ros2 param set /node param value`
-
-Refer to project documentation for Orca4-specific details.
-
-```mermaid
-graph TD
-    A[RViz2] -->|Visualize| B[Robot Model]
-    A -->|Display| C[Sensor Data]
-    D[rqt_console] -->|Show| E[ROS2 Logs]
-    F[Parameters] -->|Configure| G[Nodes]
+```bash
+git add .
+git commit -m "Your commit message"
 ```
+
+This stages all changes in the current directory and creates a commit with the specified message.
+
+### Creating and Switching Branches
+
+```bash
+git branch new-branch-name
+git checkout new-branch-name
+```
+
+Or in one command:
+
+```bash
+git checkout -b new-branch-name
+```
+
+This creates a new branch and switches to it. Branches are useful for developing features or fixing bugs without affecting the main codebase.
+
+### Pushing Changes
+
+```bash
+git push origin branch-name
+```
+
+This pushes your local commits to the remote repository.
+
+## 5. ROS2 Testing
+
+ROS2 provides tools for running tests on your packages. Here's how to use them:
+
+### Running Tests for a Specific Package
+
+To run tests for a specific package, use:
+
+```bash
+colcon test --packages-select orca_extend
+```
+
+This command runs all the tests defined in the `orca_extend` package.
+
+### Viewing Test Results
+
+To view the results of the tests, use:
+
+```bash
+colcon test-result --verbose
+```
+
+This command shows detailed output from the tests, including any failures or errors.
+
+### Continuous Integration
+
+The Orca4 project uses GitHub Actions for continuous integration. Every pull request triggers a build and test process, ensuring that changes don't break existing functionality.
+
+## 6. Additional Tips
+
+- Use `rviz2` for visualization: `rviz2`
+  RViz is a 3D visualization tool for ROS2, useful for viewing sensor data and robot state.
+
+- Monitor ROS2 logs: `ros2 run rqt_console rqt_console`
+  This opens a graphical console for viewing ROS2 log messages.
+
+- Check ROS2 parameter values: `ros2 param list`
+  This lists all parameters of running nodes.
+
+- Set ROS2 parameters: `ros2 param set /node_name param_name param_value`
+  This allows you to change parameters of running nodes dynamically.
+
+Remember, when using the Orca4 Docker container, the necessary setup is already done for you, so you don't need to source ROS2 setup files manually.
+
+For Orca4-specific commands and workflows, always refer to the project documentation and README files for the most up-to-date information.
