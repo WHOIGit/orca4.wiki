@@ -33,17 +33,21 @@ For systems with NVIDIA GPUs:
 ```
 
 These scripts do several important things:
-1. They build the Docker image if it doesn't exist.
-2. They set up X11 forwarding to allow GUI applications from inside the container.
-3. They mount the current directory into the container, allowing you to edit files on your host machine and have those changes reflected inside the container.
-4. They set up NVIDIA GPU passthrough (in the case of `docker_run_nvidia.sh`).
+1. Pulls the Docker image from Docker Hub if it doesn't exist.
+2. Sets up X11 forwarding to allow GUI applications from inside the container.
+3. Mounts the current directory into the container workspace.
+   - Your orca4 directory will be mounted in the container at `/home/orca4/colcon_ws/src/orca4`
+   - This allows you to edit files on your host machine and have those changes reflected inside the container.
+4. Sets up NVIDIA GPU passthrough (in the case of `docker_run_nvidia.sh`).
+
+Note: This project assumes your host CPU supports AMD64 architecture. If you are using an ARM device (e.g. M series Macbook) you will need to modify `docker_run.sh` to pull the arm64 version of the image: `whoi/orca4:arm64`.
 
 ### Container Ephemerality
 
 It's important to understand that Docker containers are ephemeral by default. This means:
-- Any changes made inside the container that are not in mounted volumes will be lost when the container stops.
+- Any changes made inside the container that are not in a mounted directory will be lost when the container stops.
 - Each time you run the script, you get a fresh container based on the image.
-- Data persistence is achieved through volume mounts (like the project directory mount in the run scripts).
+- Data is only persisted through volume mounts (like the project directory mounted in the run scripts).
 
 ### Executing Commands in a Running Container
 
