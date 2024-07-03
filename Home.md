@@ -47,7 +47,7 @@ Note: This project assumes your host CPU supports AMD64 architecture. If you are
 It's important to understand that Docker containers are ephemeral by default. This means:
 - Any changes made inside the container that are not in a mounted directory will be lost when the container stops.
 - Each time you run the script, you get a fresh container based on the image.
-- Data is only persisted through volume mounts (like the project directory mounted in the run scripts).
+- Simply exiting the shell where you started the container will stop and delete the container.
 
 ### Executing Commands in a Running Container
 
