@@ -1,4 +1,3 @@
-# Challenge 1: Lawnmower Pattern
 
 ## Objective
 Modify the Orca4 underwater vehicle simulation to implement a lawnmower search pattern instead of the current looping pattern.
