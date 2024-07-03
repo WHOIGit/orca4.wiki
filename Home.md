@@ -1,4 +1,10 @@
-# Helpful Commands Cheat Sheet
+## Getting Started
+
+See below for a cheat sheet of basic commands that may be helpful in getting started. Documentation is also available throughout the project as READMEs in the various packages.
+
+Not sure what to work on? See the list of challenges on the right. These offer guided challenges with reference implementations, which might be especially helpful if you are relatively new to ROS programming.
+
+# Basic Commands Cheat Sheet
 
 ## 1. Cloning the Repository
 
