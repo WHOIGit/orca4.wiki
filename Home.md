@@ -126,7 +126,7 @@ This executes a predefined mission for the Orca4 AUV.
 
 ## 4. Colcon build system
 
-Colcon is the build system used in ROS2. Orca4 is built on the Humble distribution of ROS2, specifically. To build any changes you make to orca4, simply run
+Colcon is the build system used in ROS2. Orca4 is built on the Humble distribution of ROS2, specifically. To build any changes you make to orca4, simply run the following from the `/home/orca4/colcon_ws` directory:
 
 ```bash
 colcon build
